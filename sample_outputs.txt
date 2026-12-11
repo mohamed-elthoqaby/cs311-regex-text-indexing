@@ -1,0 +1,23 @@
+========================================================================
+CS311 Phase 2: Text Indexing for Regular Expression Matching
+Paper: Gibney & Thankachan (Algorithms, MDPI, 2021, 14(5), 133)
+========================================================================
+
+Text T = 'aabbab' (|T| = 6) | Precomputed 40 matrices for tau = 3
+
+Pattern          | Match | Starts                | Ends                  | Hits | Check
+----------------------------------------------------------------------------------
+(a.b*)|(b.a*)    | True  | [0, 1, 2, 3, 4, 5]    | [1, 2, 3, 4, 5, 6]    | 4    | PASS
+a.b              | True  | [1, 4]                | [3, 6]                | 1    | PASS
+(a|b).b.a        | True  | [2]                   | [5]                   | 3    | PASS
+(a*)*            | True  | [0, 1, 2, 3, 4, 5, 6] | [0, 1, 2, 3, 4, 5, 6] | 1    | PASS
+b.b.b            | False | []                    | []                    | 2    | PASS
+@                | True  | [0, 1, 2, 3, 4, 5, 6] | [0, 1, 2, 3, 4, 5, 6] | 1    | PASS
+#                | False | []                    | []                    | 1    | PASS
+
+Larger Query Comparison:
+  Text T = 'ababbabaabbbabaa' (|T|=16), Pattern = '((a.b)|(b.a)).(a*|b*).((a.b)|(b.b))' (|p|=21)
+  Unindexed Solution Graph : 510 vertices, 522 edges
+  Indexed (tau=3)          : 306 vertices, 312 edges (6 precomputed hits)
+  All assertions & equivalence checks vs. Thompson NFA: PASSED!
+========================================================================
